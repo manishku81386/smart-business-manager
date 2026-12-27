@@ -1,0 +1,29 @@
+/* theme.css - clean, simple look. Load this after style.css. */
+:root{
+  --bg:#101214;--panel:#181b1f;--solid:#181b1f;--line:#2a2f35;--text:#eceef0;--muted:#98a1ab;
+  --p:#14a38b;--p2:#14a38b;--grad:#0f7f6c;--shadow:none;
+}
+[data-theme=light]{
+  --bg:#f5f6f4;--panel:#ffffff;--solid:#ffffff;--line:#e3e6e2;--text:#1c2321;--muted:#66706c;
+  --p:#0f7f6c;--p2:#0f7f6c;--shadow:0 1px 3px rgba(20,30,28,.07);
+}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.blob{display:none}
+#sidebar{inset:0 auto 0 0;border-radius:0;border-width:0 1px 0 0;backdrop-filter:none;background:var(--solid)}
+.card{border-radius:12px;backdrop-filter:none}
+.btn,input,select,textarea,.icon-btn,.search-btn{border-radius:8px}
+.btn:hover,.icon-btn:hover,.kpi:hover,.prod:hover,nav a:hover{transform:none}
+.btn.pri{box-shadow:none}
+.logo,nav a{border-radius:8px}
+.logo,nav a.on{box-shadow:none}
+.kpi::after{display:none}
+.kpi .ico{width:36px;height:36px;border-radius:8px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p)}
+.kpi .ico svg{width:19px;height:19px}
+.bar i{background:var(--p);border-radius:4px 4px 0 0}
+.prod .emoji,.ava{background:color-mix(in srgb,var(--muted) 10%,transparent);border-radius:8px}
+.chip{border-radius:8px}
+.order,.box,.toast{border-radius:10px}
+.qr-box{display:grid;justify-items:center;gap:4px;text-align:center;margin:12px 0}
+.qr-box img{width:190px;max-width:100%;background:#fff;border-radius:8px;padding:6px}
+.qr-box small{color:var(--muted)}
+.qr-box a{color:var(--p)}

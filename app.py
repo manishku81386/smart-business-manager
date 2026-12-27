@@ -12,8 +12,10 @@ from pathlib import Path
 from flask import Flask, g, jsonify, render_template, request, send_file
 
 import database
+from extras import extras
 
 app = Flask(__name__)
+app.register_blueprint(extras)
 import hmac
 import os
 from flask import Response
