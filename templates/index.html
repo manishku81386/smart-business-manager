@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Business Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <aside id="sidebar">
+    <div class="brand"><span class="logo" data-icon="store"></span><div><b id="shopName">My Shop</b><small>Smart Business Manager</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><span data-icon="shield"></span> Powered by Python + SQLite</div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header>
+      <button class="icon-btn menu" id="menuBtn" aria-label="Menu" data-icon="menu"></button>
+      <div class="title"><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <button class="search-btn" id="cmdBtn"><span data-icon="search"></span><span>Search anything</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" id="bellBtn" aria-label="Low stock alerts"><span data-icon="bell"></span><i id="bellDot"></i></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Change theme"></button>
+    </header>
+    <section id="view"></section>
+  </main>
+
+  <div id="modal" class="overlay" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
+  <div id="palette" class="overlay" hidden>
+    <div class="box pal"><input id="palInput" placeholder="Type a page, product or customer name..." autocomplete="off"><div id="palList"></div></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="printArea"></div>
+
+  <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/views.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
