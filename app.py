@@ -14,6 +14,19 @@ from flask import Flask, g, jsonify, render_template, request, send_file
 import database
 
 app = Flask(__name__)
+import hmac
+import os
+from flask import Response
+
+@app.before_request
+def require_password():
+    password = os.environ.get("APP_PASSWORD")
+    if not password:
+        return None
+    auth = request.authorization
+    if auth and hmac.compare_digest((auth.password or "").encode(), password.encode()):
+        return None
+    return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="Shop"'})
 PAYMENT_MODES = ("Cash", "UPI", "Card", "Udhaar")
 
 
